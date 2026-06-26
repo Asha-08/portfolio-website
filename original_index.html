@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Amina - Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#A855F7", // Purple-500 from Tailwind as base
+              secondary: "#D946EF", // Fuchsia-500
+              "background-light": "#F3F4F6", // Gray-100
+              "background-dark": "#0F0720", // Very dark purple/black
+              "card-dark": "#1A1033", // Slightly lighter dark for cards
+            },
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              xl: "1.5rem",
+              "2xl": "2rem",
+            },
+            backgroundImage: {
+              "hero-glow":
+                "radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.15) 0%, rgba(15, 7, 32, 0) 70%)",
+              "btn-gradient":
+                "linear-gradient(90deg, #A855F7 0%, #D946EF 100%)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a1033;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #4c1d95;
+        border-radius: 4px;
+      }
+      body {
+        -webkit-tap-highlight-color: transparent;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 font-sans antialiased min-h-screen transition-colors duration-300 flex flex-col"
+  >
+    <nav
+      class="fixed top-0 w-full z-50 backdrop-blur-md bg-white/70 dark:bg-background-dark/70 border-b border-gray-200 dark:border-white/5"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a
+          class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary"
+          href="#"
+        >
+          Amina<span class="text-primary">&lt;/&gt;</span>
+        </a>
+        <div class="flex items-center space-x-4">
+          <button class="md:hidden text-gray-600 dark:text-gray-300">
+            <span class="material-icons">menu</span>
+          </button>
+          <div
+            class="hidden md:flex space-x-6 text-sm font-medium text-gray-600 dark:text-gray-300"
+          >
+            <a class="text-primary" href="#">Home</a>
+            <a class="hover:text-primary transition-colors" href="#about"
+              >About</a
+            >
+            <a class="hover:text-primary transition-colors" href="#skills"
+              >Skills</a
+            >
+            <a class="hover:text-primary transition-colors" href="#"
+              >Projects</a
+            >
+            <a class="hover:text-primary transition-colors" href="#contact"
+              >Contact</a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main class="pt-24 pb-12 overflow-x-hidden relative flex-grow">
+      <div
+        class="absolute inset-0 z-0 opacity-20 pointer-events-none"
+        style="
+          background-image: linear-gradient(
+              rgba(168, 85, 247, 0.1) 1px,
+              transparent 1px
+            ),
+            linear-gradient(90deg, rgba(168, 85, 247, 0.1) 1px, transparent 1px);
+          background-size: 50px 50px;
+        "
+      ></div>
+      <section
+        class="relative z-10 px-6 max-w-lg mx-auto md:max-w-4xl lg:max-w-6xl flex flex-col items-center text-center lg:text-left lg:flex-row lg:justify-between gap-12 lg:gap-8 mb-24"
+      >
+        <div class="lg:w-1/2 space-y-6 mt-8 lg:mt-0 order-2 lg:order-1">
+          <div class="space-y-2">
+            <h1
+              class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight"
+            >
+              Hi, I'm <span class="text-white dark:text-white">Amina</span>
+            </h1>
+            <h2
+              class="text-2xl md:text-3xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary"
+            >
+              Full stack developer
+            </h2>
+          </div>
+          <p
+            class="text-gray-600 dark:text-gray-400 text-sm md:text-base leading-relaxed max-w-md mx-auto lg:mx-0"
+          >
+            Crafting modern, responsive, and user-friendly websites with passion
+            and precision. Let's build something amazing together.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4"
+          >
+            <a
+              class="w-full sm:w-auto px-8 py-3 rounded-full bg-btn-gradient text-white font-medium shadow-lg shadow-purple-500/30 active:scale-95 transition-transform flex items-center justify-center gap-2"
+              href="#"
+            >
+              Download Resume
+              <span class="material-icons text-sm">download</span>
+            </a>
+            <div class="flex items-center gap-3">
+              <a
+                class="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-colors"
+                href="#"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="w-5 h-5 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                  ></path>
+                </svg>
+              </a>
+              <a
+                class="w-10 h-10 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-colors"
+                href="#"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="w-5 h-5 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="lg:w-1/2 relative flex justify-center order-1 lg:order-2">
+          <div
+            class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-full blur-[60px] opacity-40 animate-pulse"
+          ></div>
+          <div
+            class="relative w-64 h-64 md:w-80 md:h-80 rounded-full p-1 bg-gradient-to-tr from-primary via-purple-400 to-secondary shadow-2xl shadow-primary/30"
+          >
+            <div
+              class="w-full h-full rounded-full overflow-hidden bg-gray-900 relative"
+            >
+              <img
+                alt="Amina working on laptop"
+                class="w-full h-full object-cover object-center opacity-90 hover:scale-110 transition-transform duration-700"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_h778MxAh4j5Zg3B2OOqG4IzeLH51mju7iDClk6cdIInyf-ZkTtElu_NZJluYvKPNidTxzuB6qZlgAs7n5ON6vJzP_vzHB5xt3ZK-tqcVN86Jl4wlU3J2HTfkLKoJcb-3b23jOcnr-L6fqAhD1DSMS47TygDPAqW_Y54Rg7gyiOlFjwW_l4Q3ZoGUlpb3i3SrFUdItUCiCh0k7cx-chwKpZwGijFPrkWg5A55c2-ifQeznI1YlcP2Nt0x2uv3be0GRUsqIs4NFimn"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+              ></div>
+            </div>
+            <div
+              class="absolute -top-2 left-8 w-10 h-10 rounded-full bg-[#1e1e1e] border border-gray-700 flex items-center justify-center shadow-lg transform -translate-y-1/2 animate-bounce"
+              style="animation-duration: 3s"
+            >
+              <span class="material-icons text-green-400 text-sm">code</span>
+            </div>
+            <div
+              class="absolute top-8 -right-2 w-10 h-10 rounded-full bg-[#1e1e1e] border border-gray-700 flex items-center justify-center shadow-lg transform translate-x-1/2 animate-bounce"
+              style="animation-duration: 4s; animation-delay: 1s"
+            >
+              <span class="material-icons text-orange-400 text-sm"
+                >storage</span
+              >
+            </div>
+            <div
+              class="absolute bottom-4 -right-2 w-12 h-12 rounded-full bg-[#1A1033] border border-primary flex items-center justify-center shadow-lg shadow-primary/40 transform translate-x-1/4"
+            >
+              <span
+                class="material-icons text-blue-400 animate-spin-slow text-lg"
+                >settings</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="px-6 max-w-lg mx-auto md:max-w-4xl lg:max-w-6xl mt-12 scroll-mt-24"
+        id="about"
+      >
+        <div class="text-center mb-16">
+          <h2
+            class="text-3xl font-bold text-gray-900 dark:text-white inline-block relative pb-2"
+          >
+            About Me
+            <span
+              class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"
+            ></span>
+          </h2>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-12 items-center">
+          <div class="lg:w-5/12 relative flex justify-center">
+            <div class="relative w-60 h-60 md:w-72 md:h-72">
+              <div
+                class="absolute inset-0 bg-primary/20 rounded-full blur-2xl"
+              ></div>
+              <div
+                class="w-full h-full rounded-full border-4 border-white/10 overflow-hidden shadow-2xl relative z-10"
+              >
+                <img
+                  alt="Amina Graduation"
+                  class="w-full h-full object-cover"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXY9F7Silq6PWI3jGJJOoF1mBa59IsQQYWWQ8ZyYKF0zpjMOta67AOxBrr1nfhhj6jeadr3y4xcdpjoctbhhNyZxIby3CieNDaoSiiacYp5u-I0OII7HsxpYtTn0440Bon4uwGEbf_jzPmay1YoKlCwAiLMrcd5PL1QkXyB5HwyHLy998fAKgHu-mhiP-0OoZzS3QWreKHdoMjqTT271cAbg5glBEy1Ef1zhiwuMdAoayZBSIaJuj3NsY2ygeLThS7gZhPjZhKq6Sq"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="lg:w-7/12 space-y-8">
+            <div class="space-y-4 text-center lg:text-left">
+              <h3
+                class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary"
+              >
+                I'm Amina Akther Amina
+              </h3>
+              <p
+                class="text-gray-600 dark:text-gray-400 leading-relaxed text-sm md:text-base"
+              >
+                Software Engineering Master's student at USTHB and freelance
+                web/mobile developer in Algiers.
+                <br /><br />
+                I create tailored solutions using Laravel, React, Flutter, and
+                more for startups and businesses. My passion lies in solving
+                complex problems through elegant code.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div
+                class="group relative overflow-hidden rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-card-dark p-4 transition-all hover:border-primary/50"
+              >
+                <div class="flex items-center gap-4 relative z-10">
+                  <div
+                    class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors"
+                  >
+                    <span class="material-icons">web</span>
+                  </div>
+                  <span class="text-gray-800 dark:text-gray-200 font-medium"
+                    >Web Application Development</span
+                  >
+                </div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+                ></div>
+              </div>
+              <div
+                class="group relative overflow-hidden rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-card-dark p-4 transition-all hover:border-secondary/50"
+              >
+                <div class="flex items-center gap-4 relative z-10">
+                  <div
+                    class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors"
+                  >
+                    <span class="material-icons">smartphone</span>
+                  </div>
+                  <span class="text-gray-800 dark:text-gray-200 font-medium"
+                    >Mobile Application Development</span
+                  >
+                </div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+                ></div>
+              </div>
+              <div
+                class="group relative overflow-hidden rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-card-dark p-4 transition-all hover:border-purple-400/50"
+              >
+                <div class="flex items-center gap-4 relative z-10">
+                  <div
+                    class="w-10 h-10 rounded-lg bg-purple-400/10 flex items-center justify-center text-purple-400 group-hover:bg-purple-400 group-hover:text-white transition-colors"
+                  >
+                    <span class="material-icons">psychology</span>
+                  </div>
+                  <span class="text-gray-800 dark:text-gray-200 font-medium"
+                    >Problem Solving</span
+                  >
+                </div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-purple-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="px-6 max-w-lg mx-auto md:max-w-4xl lg:max-w-6xl mt-24 mb-24 scroll-mt-24"
+        id="skills"
+      >
+        <div class="text-center mb-16">
+          <h2
+            class="text-3xl font-bold text-gray-900 dark:text-white inline-block relative pb-2"
+          >
+            Skills &amp; Expertise
+            <span
+              class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"
+            ></span>
+          </h2>
+          <p
+            class="text-gray-600 dark:text-gray-400 mt-4 text-sm md:text-base max-w-2xl mx-auto"
+          >
+            My technical proficiency and the tools I use to build seamless
+            digital experiences.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="bg-white dark:bg-card-dark rounded-2xl p-8 border border-gray-200 dark:border-white/5 shadow-lg hover:border-primary/30 transition-colors group"
+          >
+            <div
+              class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300"
+            >
+              <span class="material-icons text-3xl">code</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+              Frontend
+            </h3>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">
+              Building responsive and interactive user interfaces.
+            </p>
+            <div class="space-y-4">
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm">
+                  <span class="font-medium text-gray-700 dark:text-gray-300"
+                    >React &amp; Next.js</span
+                  >
+                  <span class="text-primary">90%</span>
+                </div>
+                <div
+                  class="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="h-full bg-gradient-to-r from-primary to-secondary w-[90%] rounded-full"
+                  ></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm">
+                  <span class="font-medium text-gray-700 dark:text-gray-300"
+                    >JavaScript (ES6+)</span
+                  >
+                  <span class="text-primary">95%</span>
+                </div>
+                <div
+                  class="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="h-full bg-gradient-to-r from-primary to-secondary w-[95%] rounded-full"
+                  ></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm">
+                  <span class="font-medium text-gray-700 dark:text-gray-300"
+                    >Tailwind CSS</span
+                  >
+                  <span class="text-primary">90%</span>
+                </div>
+                <div
+                  class="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="h-full bg-gradient-to-r from-primary to-secondary w-[90%] rounded-full"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-card-dark rounded-2xl p-8 border border-gray-200 dark:border-white/5 shadow-lg hover:border-secondary/30 transition-colors group"
+          >
+            <div
+              class="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary mb-6 group-hover:bg-secondary group-hover:text-white transition-all duration-300"
+            >
+              <span class="material-icons text-3xl">dns</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+              Backend
+            </h3>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">
+              Creating robust server-side logic and scalable APIs.
+            </p>
+            <div class="space-y-4">
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm">
+                  <span class="font-medium text-gray-700 dark:text-gray-300"
+                    >Node.js</span
+                  >
+                  <span class="text-secondary">85%</span>
+                </div>
+                <div
+                  class="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="h-full bg-gradient-to-r from-secondary to-purple-400 w-[85%] rounded-full"
+                  ></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm">
+                  <span class="font-medium text-gray-700 dark:text-gray-300"
+                    >Laravel / PHP</span
+                  >
+                  <span class="text-secondary">75%</span>
+                </div>
+                <div
+                  class="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="h-full bg-gradient-to-r from-secondary to-purple-400 w-[75%] rounded-full"
+                  ></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm">
+                  <span class="font-medium text-gray-700 dark:text-gray-300"
+                    >PostgreSQL / Mongo</span
+                  >
+                  <span class="text-secondary">80%</span>
+                </div>
+                <div
+                  class="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="h-full bg-gradient-to-r from-secondary to-purple-400 w-[80%] rounded-full"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-card-dark rounded-2xl p-8 border border-gray-200 dark:border-white/5 shadow-lg hover:border-purple-400/30 transition-colors group"
+          >
+            <div
+              class="w-14 h-14 rounded-xl bg-purple-400/10 flex items-center justify-center text-purple-400 mb-6 group-hover:bg-purple-400 group-hover:text-white transition-all duration-300"
+            >
+              <span class="material-icons text-3xl">build</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+              Tools
+            </h3>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">
+              Software and tools that streamline my development workflow.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 rounded-lg text-sm border border-gray-200 dark:border-white/10 hover:border-primary/50 hover:text-primary transition-colors cursor-default"
+                >Git &amp; Github</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 rounded-lg text-sm border border-gray-200 dark:border-white/10 hover:border-primary/50 hover:text-primary transition-colors cursor-default"
+                >Figma</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 rounded-lg text-sm border border-gray-200 dark:border-white/10 hover:border-primary/50 hover:text-primary transition-colors cursor-default"
+                >VS Code</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 rounded-lg text-sm border border-gray-200 dark:border-white/10 hover:border-primary/50 hover:text-primary transition-colors cursor-default"
+                >Postman</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 rounded-lg text-sm border border-gray-200 dark:border-white/10 hover:border-primary/50 hover:text-primary transition-colors cursor-default"
+                >Vercel</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 rounded-lg text-sm border border-gray-200 dark:border-white/10 hover:border-primary/50 hover:text-primary transition-colors cursor-default"
+                >Docker</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 rounded-lg text-sm border border-gray-200 dark:border-white/10 hover:border-primary/50 hover:text-primary transition-colors cursor-default"
+                >Jira</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="px-6 max-w-lg mx-auto md:max-w-4xl lg:max-w-6xl mt-24 mb-24 scroll-mt-24"
+        id="contact"
+      >
+        <div class="text-center mb-16">
+          <h2
+            class="text-3xl font-bold text-gray-900 dark:text-white inline-block relative pb-2"
+          >
+            Contact Me
+            <span
+              class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"
+            ></span>
+          </h2>
+          <p
+            class="text-gray-600 dark:text-gray-400 mt-4 text-sm md:text-base max-w-2xl mx-auto"
+          >
+            Ready to start a project? Get in touch for a consultation.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a
+            class="group bg-white dark:bg-card-dark rounded-2xl p-6 border border-gray-200 dark:border-white/5 shadow-lg hover:border-primary/50 transition-all duration-300 flex flex-col items-center text-center"
+            href="mailto:contact@meriem.dev"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors mb-4"
+            >
+              <span class="material-icons text-2xl">email</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+              Email
+            </h3>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">
+              contact@meriem.dev
+            </p>
+          </a>
+          <a
+            class="group bg-white dark:bg-card-dark rounded-2xl p-6 border border-gray-200 dark:border-white/5 shadow-lg hover:border-secondary/50 transition-all duration-300 flex flex-col items-center text-center"
+            href="tel:+213555123456"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors mb-4"
+            >
+              <span class="material-icons text-2xl">phone</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+              Phone
+            </h3>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">
+              +213 555 123 456
+            </p>
+          </a>
+          <a
+            class="group bg-white dark:bg-card-dark rounded-2xl p-6 border border-gray-200 dark:border-white/5 shadow-lg hover:border-green-500/50 transition-all duration-300 flex flex-col items-center text-center"
+            href="https://wa.me/213555123456"
+            target="_blank"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-green-500/10 flex items-center justify-center text-green-500 group-hover:bg-green-500 group-hover:text-white transition-colors mb-4"
+            >
+              <span class="material-icons text-2xl">chat</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+              WhatsApp
+            </h3>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">
+              Chat on WhatsApp
+            </p>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer
+      class="bg-white dark:bg-card-dark/50 border-t border-gray-200 dark:border-white/5 py-12 mt-auto"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6"
+      >
+        <div class="text-center md:text-left">
+          <a
+            class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary"
+            href="#"
+          >
+            Amina<span class="text-primary">&lt;/&gt;</span>
+          </a>
+          <p class="text-gray-500 dark:text-gray-400 text-sm mt-2">
+            © 2026 Amina Akther Amina. All rights reserved.
+          </p>
+        </div>
+        <div class="flex gap-6">
+          <a
+            class="text-gray-400 hover:text-primary transition-colors"
+            href="#"
+          >
+            <span class="sr-only">GitHub</span>
+            <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24">
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+              ></path>
+            </svg>
+          </a>
+          <a
+            class="text-gray-400 hover:text-secondary transition-colors"
+            href="#"
+          >
+            <span class="sr-only">LinkedIn</span>
+            <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+              ></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <div class="fixed bottom-6 right-6 z-50">
+      <button
+        class="w-12 h-12 rounded-full bg-white dark:bg-card-dark border border-gray-200 dark:border-white/10 shadow-lg flex items-center justify-center text-gray-800 dark:text-yellow-400 transition-transform active:scale-90 hover:shadow-xl"
+        onclick="document.documentElement.classList.toggle('dark')"
+      >
+        <span class="material-icons dark:hidden">dark_mode</span>
+        <span class="material-icons hidden dark:block">light_mode</span>
+      </button>
+    </div>
+    <script>
+      // Check for saved theme or system preference
+      if (
+        localStorage.theme === "dark" ||
+        (!("theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    </script>
+  </body>
+</html>
